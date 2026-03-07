@@ -2,7 +2,7 @@
 
 ## What is this project?
 
-macOS Menu Bar app (SwiftUI) that detects and kills idle Gradle/Kotlin daemons spawned by Android development tools and AI agents. No sandbox — uses `jps`, `ps`, and POSIX `kill()` directly.
+macOS app (SwiftUI) that detects and kills idle Gradle/Kotlin daemons spawned by Android development tools and AI agents. No sandbox — uses `jps`, `ps`, and POSIX `kill()` directly.
 
 ## Build & Run
 
@@ -35,7 +35,8 @@ xcodebuild -exportArchive -archivePath build/JavaDaemonWatcher.xcarchive -export
 
 ```
 JavaDaemonWatcher/JavaDaemonWatcher/
-├── App/JavaDaemonWatcherApp.swift          # @main entry, MenuBarExtra(.window), AppDelegate
+├── App/JavaDaemonWatcherApp.swift          # @main entry, WindowGroup, AppDelegate
+├── Assets.xcassets/                        # App icon (generated, all macOS sizes)
 ├── Models/
 │   ├── DaemonType.swift                    # .gradle / .kotlin enum
 │   ├── JavaDaemon.swift                    # Daemon data model + CPU ring buffer
@@ -51,7 +52,7 @@ JavaDaemonWatcher/JavaDaemonWatcher/
 ├── ViewModels/
 │   └── DaemonWatcherViewModel.swift        # @Observable @MainActor, scan loop, orchestration
 ├── Views/
-│   ├── MenuBarView.swift                   # Root popover: daemon list, inline stats, inline settings
+│   ├── MenuBarView.swift                   # Main window: daemon list, inline stats, inline settings
 │   ├── DaemonRowView.swift                 # Daemon row with status dot and kill button
 │   ├── StatisticsView.swift                # Today + all-time kill stats (standalone)
 │   └── SettingsView.swift                  # Inline settings with back navigation
@@ -62,7 +63,7 @@ JavaDaemonWatcher/JavaDaemonWatcher/
 
 ## Architecture
 
-- **UI:** SwiftUI MenuBarExtra with `.window` style (popover panel)
+- **UI:** SwiftUI WindowGroup (regular macOS window)
 - **State:** Swift Observation (`@Observable`), strict concurrency (`Sendable`, `actor`)
 - **Concurrency:** structured concurrency, `Task`, `TaskGroup`, `actor`
 - **Detection:** `jps -lv` for daemon discovery, `ps -o pid=,rss=,%cpu=` for resource stats
@@ -73,10 +74,10 @@ JavaDaemonWatcher/JavaDaemonWatcher/
 
 1. **Allowlist-only kill policy.** Only GradleDaemon and KotlinCompileDaemon class names pass `DaemonDetector.classifyDaemon()`. Everything else (Android Studio, IntelliJ, etc.) is ignored.
 2. **No sandbox.** App needs `kill()`, `jps`, `ps` — cannot run sandboxed.
-3. **No dock icon, Spotlight visible.** Uses `setActivationPolicy(.accessory)` at launch instead of `LSUIElement` — no dock icon, but Spotlight can always find the app.
+3. **Regular window app.** Standard macOS window with dock icon, visible in Spotlight.
 4. **Idle = all 6 CPU samples < 1%.** Conservative: any activity resets idle timer.
 5. **Stats pruned to 90 days.** `StatisticsStore` removes old records on every write.
-6. **Inline settings.** Settings view slides in within the same popover panel — no modals or secondary popovers.
+6. **Inline settings.** Settings view slides in within the same window — no modals or secondary windows.
 
 ## Settings (UserDefaults keys)
 

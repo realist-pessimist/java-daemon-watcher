@@ -6,25 +6,22 @@ struct JavaDaemonWatcherApp: App {
     @State private var viewModel = DaemonWatcherViewModel()
 
     var body: some Scene {
-        MenuBarExtra {
+        WindowGroup {
             MenuBarView(viewModel: viewModel)
                 .onAppear {
                     viewModel.start()
                 }
-        } label: {
-            HStack(spacing: 2) {
-                Image(systemName: "cup.and.heat.waves")
-                if viewModel.daemonCount > 0 {
-                    Text("\(viewModel.daemonCount)")
-                }
-            }
         }
-        .menuBarExtraStyle(.window)
+        .defaultSize(width: 400, height: 500)
     }
 }
 
 final class AppDelegate: NSObject, NSApplicationDelegate {
-    func applicationWillFinishLaunching(_ notification: Notification) {
-        NSApplication.shared.setActivationPolicy(.accessory)
+    func applicationDidFinishLaunching(_ notification: Notification) {
+        // Ensure the window is visible on launch
+        if let window = NSApplication.shared.windows.first {
+            window.makeKeyAndOrderFront(nil)
+        }
+        NSApplication.shared.activate(ignoringOtherApps: true)
     }
 }

@@ -1,6 +1,6 @@
 # Java Daemon Watcher
 
-macOS Menu Bar app that automatically finds and kills idle Gradle and Kotlin daemons.
+macOS app that automatically finds and kills idle Gradle and Kotlin daemons.
 
 Android development with AI agents (Claude, Cursor, etc.) spawns many Gradle/Kotlin daemons that live for 3 hours after last use, each consuming 500MB-2GB of RAM. This app monitors them and cleans up automatically.
 
@@ -12,7 +12,6 @@ Android development with AI agents (Claude, Cursor, etc.) spawns many Gradle/Kot
 - Manual kill button per daemon and "Kill All Idle" batch action
 - Tracks kill statistics (today + all time)
 - Configurable scan interval, idle threshold, launch at login
-- Menu bar icon with active daemon count badge
 
 ## Requirements
 
@@ -47,15 +46,13 @@ Then press Cmd+R to build and run.
 
 ## Usage
 
-After launching, a coffee cup icon appears in the menu bar. Click it to see:
+After launching, the app opens a window showing:
 
 - List of running Gradle/Kotlin daemons with memory usage and idle time
 - Kill button for each idle daemon
-- "Kill All Idle Daemons" batch action
+- "Kill All Idle" batch action
 - Statistics: how many daemons killed today and all time, how much RAM freed
 - Settings panel
-
-The app runs in the background with no dock icon.
 
 ## Settings
 

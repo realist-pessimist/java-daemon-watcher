@@ -16,7 +16,7 @@ struct MenuBarView: View {
                 mainContent
             }
         }
-        .frame(width: 320)
+        .frame(minWidth: 320)
     }
 
     // MARK: - Main Content
@@ -129,7 +129,7 @@ struct MenuBarView: View {
                 }
             }
         }
-        .frame(maxHeight: 260)
+        .frame(maxHeight: .infinity)
     }
 
     // MARK: - Stats
