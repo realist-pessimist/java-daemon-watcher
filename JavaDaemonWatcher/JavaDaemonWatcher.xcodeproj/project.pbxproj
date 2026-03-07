@@ -1,0 +1,449 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		A10000001 /* JavaDaemonWatcherApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000001; };
+		A10000002 /* JavaDaemon.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000002; };
+		A10000003 /* DaemonType.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000003; };
+		A10000004 /* Statistics.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000004; };
+		A10000005 /* JpsLocator.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000005; };
+		A10000006 /* DaemonDetector.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000006; };
+		A10000007 /* ProcessMonitor.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000007; };
+		A10000008 /* DaemonKiller.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000008; };
+		A10000009 /* StatisticsStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000009; };
+		A10000010 /* SettingsStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000010; };
+		A10000011 /* DaemonWatcherViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000011; };
+		A10000012 /* MenuBarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000012; };
+		A10000013 /* DaemonRowView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000013; };
+		A10000014 /* StatisticsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000014; };
+		A10000015 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000015; };
+		A10000016 /* ShellExecutor.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000016; };
+		A10000017 /* Formatters.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000017; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		C10000001 /* JavaDaemonWatcher.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = JavaDaemonWatcher.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		B10000001 /* JavaDaemonWatcherApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JavaDaemonWatcherApp.swift; sourceTree = "<group>"; };
+		B10000002 /* JavaDaemon.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JavaDaemon.swift; sourceTree = "<group>"; };
+		B10000003 /* DaemonType.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DaemonType.swift; sourceTree = "<group>"; };
+		B10000004 /* Statistics.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Statistics.swift; sourceTree = "<group>"; };
+		B10000005 /* JpsLocator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JpsLocator.swift; sourceTree = "<group>"; };
+		B10000006 /* DaemonDetector.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DaemonDetector.swift; sourceTree = "<group>"; };
+		B10000007 /* ProcessMonitor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProcessMonitor.swift; sourceTree = "<group>"; };
+		B10000008 /* DaemonKiller.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DaemonKiller.swift; sourceTree = "<group>"; };
+		B10000009 /* StatisticsStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatisticsStore.swift; sourceTree = "<group>"; };
+		B10000010 /* SettingsStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsStore.swift; sourceTree = "<group>"; };
+		B10000011 /* DaemonWatcherViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DaemonWatcherViewModel.swift; sourceTree = "<group>"; };
+		B10000012 /* MenuBarView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MenuBarView.swift; sourceTree = "<group>"; };
+		B10000013 /* DaemonRowView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DaemonRowView.swift; sourceTree = "<group>"; };
+		B10000014 /* StatisticsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatisticsView.swift; sourceTree = "<group>"; };
+		B10000015 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		B10000016 /* ShellExecutor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShellExecutor.swift; sourceTree = "<group>"; };
+		B10000017 /* Formatters.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Formatters.swift; sourceTree = "<group>"; };
+		D10000001 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		D10000002 /* JavaDaemonWatcher.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = JavaDaemonWatcher.entitlements; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		E10000001 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		F10000001 = {
+			isa = PBXGroup;
+			children = (
+				F10000002 /* JavaDaemonWatcher */,
+				F10000009 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		F10000002 /* JavaDaemonWatcher */ = {
+			isa = PBXGroup;
+			children = (
+				D10000001 /* Info.plist */,
+				D10000002 /* JavaDaemonWatcher.entitlements */,
+				F10000003 /* App */,
+				F10000004 /* Models */,
+				F10000005 /* Services */,
+				F10000006 /* Persistence */,
+				F10000007 /* ViewModels */,
+				F10000008 /* Views */,
+				F10000010 /* Utilities */,
+			);
+			path = JavaDaemonWatcher;
+			sourceTree = "<group>";
+		};
+		F10000003 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				B10000001 /* JavaDaemonWatcherApp.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		F10000004 /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				B10000002 /* JavaDaemon.swift */,
+				B10000003 /* DaemonType.swift */,
+				B10000004 /* Statistics.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		F10000005 /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				B10000005 /* JpsLocator.swift */,
+				B10000006 /* DaemonDetector.swift */,
+				B10000007 /* ProcessMonitor.swift */,
+				B10000008 /* DaemonKiller.swift */,
+			);
+			path = Services;
+			sourceTree = "<group>";
+		};
+		F10000006 /* Persistence */ = {
+			isa = PBXGroup;
+			children = (
+				B10000009 /* StatisticsStore.swift */,
+				B10000010 /* SettingsStore.swift */,
+			);
+			path = Persistence;
+			sourceTree = "<group>";
+		};
+		F10000007 /* ViewModels */ = {
+			isa = PBXGroup;
+			children = (
+				B10000011 /* DaemonWatcherViewModel.swift */,
+			);
+			path = ViewModels;
+			sourceTree = "<group>";
+		};
+		F10000008 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				B10000012 /* MenuBarView.swift */,
+				B10000013 /* DaemonRowView.swift */,
+				B10000014 /* StatisticsView.swift */,
+				B10000015 /* SettingsView.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		F10000009 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				C10000001 /* JavaDaemonWatcher.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		F10000010 /* Utilities */ = {
+			isa = PBXGroup;
+			children = (
+				B10000016 /* ShellExecutor.swift */,
+				B10000017 /* Formatters.swift */,
+			);
+			path = Utilities;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		G10000001 /* JavaDaemonWatcher */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = H10000003 /* Build configuration list for PBXNativeTarget "JavaDaemonWatcher" */;
+			buildPhases = (
+				G10000002 /* Sources */,
+				E10000001 /* Frameworks */,
+				G10000003 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = JavaDaemonWatcher;
+			productName = JavaDaemonWatcher;
+			productReference = C10000001 /* JavaDaemonWatcher.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		G10000004 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1540;
+				LastUpgradeCheck = 1540;
+				TargetAttributes = {
+					G10000001 = {
+						CreatedOnToolsVersion = 15.4;
+					};
+				};
+			};
+			buildConfigurationList = H10000001 /* Build configuration list for PBXProject "JavaDaemonWatcher" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = F10000001;
+			productRefGroup = F10000009 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				G10000001 /* JavaDaemonWatcher */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		G10000003 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		G10000002 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A10000001 /* JavaDaemonWatcherApp.swift in Sources */,
+				A10000002 /* JavaDaemon.swift in Sources */,
+				A10000003 /* DaemonType.swift in Sources */,
+				A10000004 /* Statistics.swift in Sources */,
+				A10000005 /* JpsLocator.swift in Sources */,
+				A10000006 /* DaemonDetector.swift in Sources */,
+				A10000007 /* ProcessMonitor.swift in Sources */,
+				A10000008 /* DaemonKiller.swift in Sources */,
+				A10000009 /* StatisticsStore.swift in Sources */,
+				A10000010 /* SettingsStore.swift in Sources */,
+				A10000011 /* DaemonWatcherViewModel.swift in Sources */,
+				A10000012 /* MenuBarView.swift in Sources */,
+				A10000013 /* DaemonRowView.swift in Sources */,
+				A10000014 /* StatisticsView.swift in Sources */,
+				A10000015 /* SettingsView.swift in Sources */,
+				A10000016 /* ShellExecutor.swift in Sources */,
+				A10000017 /* Formatters.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		H10000010 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		H10000011 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				SDKROOT = macosx;
+				SWIFT_COMPILATION_MODE = wholemodule;
+			};
+			name = Release;
+		};
+		H10000012 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = JavaDaemonWatcher/JavaDaemonWatcher.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_APP_SANDBOX = NO;
+				ENABLE_HARDENED_RUNTIME = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = JavaDaemonWatcher/Info.plist;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
+				INFOPLIST_KEY_LSUIElement = YES;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.javadaemonwatcher.app;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		H10000013 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = JavaDaemonWatcher/JavaDaemonWatcher.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_APP_SANDBOX = NO;
+				ENABLE_HARDENED_RUNTIME = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = JavaDaemonWatcher/Info.plist;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
+				INFOPLIST_KEY_LSUIElement = YES;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.javadaemonwatcher.app;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		H10000001 /* Build configuration list for PBXProject "JavaDaemonWatcher" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				H10000010 /* Debug */,
+				H10000011 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		H10000003 /* Build configuration list for PBXNativeTarget "JavaDaemonWatcher" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				H10000012 /* Debug */,
+				H10000013 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+
+	};
+	rootObject = G10000004 /* Project object */;
+}

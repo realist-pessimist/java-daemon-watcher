@@ -1,0 +1,29 @@
+import Foundation
+
+enum Formatters {
+    static func memoryString(_ bytes: UInt64) -> String {
+        if bytes >= 1_073_741_824 {
+            let gb = Double(bytes) / 1_073_741_824
+            return String(format: "%.1f GB", gb)
+        } else {
+            let mb = Double(bytes) / 1_048_576
+            return String(format: "%.0f MB", mb)
+        }
+    }
+
+    static func durationString(from date: Date) -> String {
+        let seconds = Int(-date.timeIntervalSinceNow)
+        if seconds < 60 {
+            return "\(seconds)s"
+        } else if seconds < 3600 {
+            return "\(seconds / 60)m"
+        } else {
+            let hours = seconds / 3600
+            let minutes = (seconds % 3600) / 60
+            if minutes == 0 {
+                return "\(hours)h"
+            }
+            return "\(hours)h \(minutes)m"
+        }
+    }
+}

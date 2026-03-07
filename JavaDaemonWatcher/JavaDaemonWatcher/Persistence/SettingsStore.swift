@@ -1,0 +1,47 @@
+import Foundation
+import ServiceManagement
+import SwiftUI
+
+@Observable
+final class SettingsStore {
+    var autoKillEnabled: Bool {
+        didSet { UserDefaults.standard.set(autoKillEnabled, forKey: "autoKillEnabled") }
+    }
+
+    var idleThresholdMinutes: Int {
+        didSet { UserDefaults.standard.set(idleThresholdMinutes, forKey: "idleThresholdMinutes") }
+    }
+
+    var scanIntervalSeconds: Int {
+        didSet { UserDefaults.standard.set(scanIntervalSeconds, forKey: "scanIntervalSeconds") }
+    }
+
+    var launchAtLogin: Bool {
+        didSet {
+            UserDefaults.standard.set(launchAtLogin, forKey: "launchAtLogin")
+            updateLaunchAtLogin()
+        }
+    }
+
+    init() {
+        let defaults = UserDefaults.standard
+        defaults.register(defaults: [
+            "autoKillEnabled": true,
+            "idleThresholdMinutes": 30,
+            "scanIntervalSeconds": 10,
+            "launchAtLogin": false,
+        ])
+        self.autoKillEnabled = defaults.bool(forKey: "autoKillEnabled")
+        self.idleThresholdMinutes = defaults.integer(forKey: "idleThresholdMinutes")
+        self.scanIntervalSeconds = defaults.integer(forKey: "scanIntervalSeconds")
+        self.launchAtLogin = defaults.bool(forKey: "launchAtLogin")
+    }
+
+    private func updateLaunchAtLogin() {
+        if launchAtLogin {
+            try? SMAppService.mainApp.register()
+        } else {
+            try? SMAppService.mainApp.unregister()
+        }
+    }
+}
