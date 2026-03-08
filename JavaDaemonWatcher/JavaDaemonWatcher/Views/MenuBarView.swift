@@ -160,7 +160,7 @@ struct MenuBarView: View {
                 .font(.system(size: 9, weight: .medium))
                 .foregroundStyle(.tertiary)
             HStack(spacing: 4) {
-                Text("\(kills) killed")
+                Text("\(kills) cleared")
                     .font(.system(.caption2, design: .rounded, weight: .medium))
                 Text(Formatters.memoryString(freed))
                     .font(.caption2)
@@ -178,7 +178,7 @@ struct MenuBarView: View {
                 Button {
                     viewModel.killAllIdle()
                 } label: {
-                    Text("Kill \(viewModel.idleDaemons.count) idle")
+                    Text("Clear \(viewModel.idleDaemons.count) idle")
                         .font(.system(.caption, weight: .medium))
                 }
                 .buttonStyle(.borderless)
