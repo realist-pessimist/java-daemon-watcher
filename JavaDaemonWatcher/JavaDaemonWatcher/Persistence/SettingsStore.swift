@@ -27,7 +27,7 @@ final class SettingsStore {
         let defaults = UserDefaults.standard
         defaults.register(defaults: [
             "autoKillEnabled": true,
-            "idleThresholdMinutes": 30,
+            "idleThresholdMinutes": 10,
             "scanIntervalSeconds": 10,
             "launchAtLogin": false,
         ])

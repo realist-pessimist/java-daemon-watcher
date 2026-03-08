@@ -84,7 +84,7 @@ JavaDaemonWatcher/JavaDaemonWatcher/
 | Key | Type | Default | Description |
 |---|---|---|---|
 | `autoKillEnabled` | Bool | `true` | Auto-kill idle daemons |
-| `idleThresholdMinutes` | Int | `30` | Minutes idle before auto-kill |
+| `idleThresholdMinutes` | Int | `10` | Minutes idle before auto-clear |
 | `scanIntervalSeconds` | Int | `10` | Scan loop interval |
 | `launchAtLogin` | Bool | `false` | SMAppService registration |
 
