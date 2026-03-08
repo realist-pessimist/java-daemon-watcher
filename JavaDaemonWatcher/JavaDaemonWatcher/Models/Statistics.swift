@@ -7,12 +7,6 @@ struct ClearRecord: Codable, Sendable {
     let freedMemoryBytes: UInt64
     let wasAutoClear: Bool
 
-    private enum CodingKeys: String, CodingKey {
-        case pid, type
-        case clearedAt = "killedAt"
-        case freedMemoryBytes
-        case wasAutoClear = "wasAutoKill"
-    }
 }
 
 struct Statistics: Sendable {

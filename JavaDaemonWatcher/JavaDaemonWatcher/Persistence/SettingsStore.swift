@@ -5,7 +5,7 @@ import SwiftUI
 @Observable
 final class SettingsStore {
     var autoClearEnabled: Bool {
-        didSet { UserDefaults.standard.set(autoClearEnabled, forKey: "autoKillEnabled") }
+        didSet { UserDefaults.standard.set(autoClearEnabled, forKey: "autoClearEnabled") }
     }
 
     var idleThresholdMinutes: Int {
@@ -26,12 +26,12 @@ final class SettingsStore {
     init() {
         let defaults = UserDefaults.standard
         defaults.register(defaults: [
-            "autoKillEnabled": true,
+            "autoClearEnabled": true,
             "idleThresholdMinutes": 10,
             "scanIntervalSeconds": 10,
             "launchAtLogin": false,
         ])
-        self.autoClearEnabled = defaults.bool(forKey: "autoKillEnabled")
+        self.autoClearEnabled = defaults.bool(forKey: "autoClearEnabled")
         self.idleThresholdMinutes = defaults.integer(forKey: "idleThresholdMinutes")
         self.scanIntervalSeconds = defaults.integer(forKey: "scanIntervalSeconds")
         self.launchAtLogin = defaults.bool(forKey: "launchAtLogin")
