@@ -1,18 +1,25 @@
 import Foundation
 
-struct KillRecord: Codable, Sendable {
+struct ClearRecord: Codable, Sendable {
     let pid: Int32
     let type: DaemonType
-    let killedAt: Date
+    let clearedAt: Date
     let freedMemoryBytes: UInt64
-    let wasAutoKill: Bool
+    let wasAutoClear: Bool
+
+    private enum CodingKeys: String, CodingKey {
+        case pid, type
+        case clearedAt = "killedAt"
+        case freedMemoryBytes
+        case wasAutoClear = "wasAutoKill"
+    }
 }
 
 struct Statistics: Sendable {
-    let todayKills: Int
+    let todayClears: Int
     let todayFreedBytes: UInt64
-    let allTimeKills: Int
+    let allTimeClears: Int
     let allTimeFreedBytes: UInt64
 
-    static let empty = Statistics(todayKills: 0, todayFreedBytes: 0, allTimeKills: 0, allTimeFreedBytes: 0)
+    static let empty = Statistics(todayClears: 0, todayFreedBytes: 0, allTimeClears: 0, allTimeFreedBytes: 0)
 }

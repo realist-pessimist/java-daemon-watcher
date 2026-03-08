@@ -85,17 +85,35 @@ struct MenuBarView: View {
     // MARK: - Error
 
     private func errorBanner(_ message: String) -> some View {
-        HStack(spacing: 6) {
-            Image(systemName: "exclamationmark.triangle.fill")
-                .foregroundStyle(.yellow)
-                .font(.caption2)
-            Text(message)
-                .font(.caption2)
+        VStack(alignment: .leading, spacing: 6) {
+            HStack(spacing: 6) {
+                Image(systemName: "exclamationmark.triangle.fill")
+                    .foregroundStyle(.yellow)
+                    .font(.caption)
+                Text("Error")
+                    .font(.system(.caption, weight: .semibold))
+                    .foregroundStyle(.primary)
+                Spacer()
+                Button {
+                    NSPasteboard.general.clearContents()
+                    NSPasteboard.general.setString(message, forType: .string)
+                } label: {
+                    Image(systemName: "doc.on.doc")
+                        .font(.system(size: 10))
+                }
+                .buttonStyle(.borderless)
                 .foregroundStyle(.secondary)
-                .lineLimit(2)
+                .help("Copy error to clipboard")
+            }
+            Text(message)
+                .font(.system(.caption2, design: .monospaced))
+                .foregroundStyle(.secondary)
+                .textSelection(.enabled)
+                .fixedSize(horizontal: false, vertical: true)
         }
         .padding(.horizontal, 14)
         .padding(.vertical, 8)
+        .background(.red.opacity(0.06))
     }
 
     // MARK: - Empty State
@@ -120,7 +138,7 @@ struct MenuBarView: View {
             LazyVStack(spacing: 0) {
                 ForEach(viewModel.daemons) { daemon in
                     DaemonRowView(daemon: daemon) {
-                        viewModel.killDaemon(daemon)
+                        viewModel.clearDaemon(daemon)
                     }
                     if daemon.id != viewModel.daemons.last?.id {
                         Divider()
@@ -138,7 +156,7 @@ struct MenuBarView: View {
         HStack(spacing: 0) {
             statColumn(
                 label: "Today",
-                kills: viewModel.statistics.todayKills,
+                clears: viewModel.statistics.todayClears,
                 freed: viewModel.statistics.todayFreedBytes
             )
 
@@ -147,20 +165,20 @@ struct MenuBarView: View {
 
             statColumn(
                 label: "All time",
-                kills: viewModel.statistics.allTimeKills,
+                clears: viewModel.statistics.allTimeClears,
                 freed: viewModel.statistics.allTimeFreedBytes
             )
         }
         .padding(.vertical, 8)
     }
 
-    private func statColumn(label: String, kills: Int, freed: UInt64) -> some View {
+    private func statColumn(label: String, clears: Int, freed: UInt64) -> some View {
         VStack(spacing: 1) {
             Text(label.uppercased())
                 .font(.system(size: 9, weight: .medium))
                 .foregroundStyle(.tertiary)
             HStack(spacing: 4) {
-                Text("\(kills) cleared")
+                Text("\(clears) cleared")
                     .font(.system(.caption2, design: .rounded, weight: .medium))
                 Text(Formatters.memoryString(freed))
                     .font(.caption2)
@@ -176,7 +194,7 @@ struct MenuBarView: View {
         HStack {
             if !viewModel.idleDaemons.isEmpty {
                 Button {
-                    viewModel.killAllIdle()
+                    viewModel.clearAllIdle()
                 } label: {
                     Text("Clear \(viewModel.idleDaemons.count) idle")
                         .font(.system(.caption, weight: .medium))

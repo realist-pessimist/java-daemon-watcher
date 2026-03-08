@@ -2,7 +2,10 @@ import Foundation
 
 enum Formatters {
     static func memoryString(_ bytes: UInt64) -> String {
-        if bytes >= 1_073_741_824 {
+        if bytes >= 1_099_511_627_776 {
+            let tb = Double(bytes) / 1_099_511_627_776
+            return String(format: "%.1f TB", tb)
+        } else if bytes >= 1_073_741_824 {
             let gb = Double(bytes) / 1_073_741_824
             return String(format: "%.1f GB", gb)
         } else {

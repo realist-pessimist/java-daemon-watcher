@@ -2,7 +2,7 @@ import SwiftUI
 
 struct DaemonRowView: View {
     let daemon: JavaDaemon
-    let onKill: () -> Void
+    let onClear: () -> Void
 
     var body: some View {
         HStack(spacing: 10) {
@@ -35,7 +35,7 @@ struct DaemonRowView: View {
 
             if daemon.isIdle {
                 Button {
-                    onKill()
+                    onClear()
                 } label: {
                     Image(systemName: "xmark.circle.fill")
                         .font(.system(size: 16))

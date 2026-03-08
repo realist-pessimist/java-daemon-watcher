@@ -27,13 +27,13 @@ struct SettingsView: View {
             Divider()
 
             VStack(alignment: .leading, spacing: 0) {
-                // Auto-kill
-                Toggle("Auto-clear idle daemons", isOn: $settings.autoKillEnabled)
+                // Auto-clear
+                Toggle("Auto-clear idle daemons", isOn: $settings.autoClearEnabled)
                     .font(.callout)
                     .padding(.horizontal, 14)
                     .padding(.vertical, 10)
 
-                if settings.autoKillEnabled {
+                if settings.autoClearEnabled {
                     HStack {
                         Text("Clear after idle for")
                             .font(.caption)

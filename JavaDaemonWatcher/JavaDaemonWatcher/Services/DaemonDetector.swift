@@ -11,7 +11,12 @@ enum DaemonDetector {
         let result = try await ShellExecutor.run(jpsPath, arguments: ["-lv"], timeoutSeconds: 5)
 
         guard result.exitCode == 0 else {
-            return []
+            let detail = result.stderr.trimmingCharacters(in: .whitespacesAndNewlines)
+            throw ShellError.executionFailed(
+                command: "jps -lv",
+                exitCode: result.exitCode,
+                stderr: detail.isEmpty ? "No output" : detail
+            )
         }
 
         return result.stdout

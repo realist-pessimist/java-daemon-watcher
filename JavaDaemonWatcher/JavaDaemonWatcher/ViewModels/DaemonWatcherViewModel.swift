@@ -27,6 +27,9 @@ final class DaemonWatcherViewModel {
             await statsStore.load()
             statistics = await statsStore.computeStatistics()
             jpsPath = await JpsLocator.findJps()
+            if jpsPath == nil {
+                errorMessage = "JDK not found — jps is required to detect Java daemons.\n\nInstall a JDK (e.g. brew install openjdk) or set JAVA_HOME.\nSearched: JAVA_HOME, SDKMAN (~/.sdkman), /usr/libexec/java_home, PATH"
+            }
             startScanLoop()
         }
     }
@@ -40,17 +43,17 @@ final class DaemonWatcherViewModel {
         Task { await scan() }
     }
 
-    func killDaemon(_ daemon: JavaDaemon, auto: Bool = false) {
+    func clearDaemon(_ daemon: JavaDaemon, auto: Bool = false) {
         Task {
-            let result = await DaemonKiller.kill(pid: daemon.id, memorySample: daemon.memoryBytes)
+            let result = await DaemonClearer.clear(pid: daemon.id, memorySample: daemon.memoryBytes)
             switch result {
-            case .killed(let freedBytes):
-                let record = KillRecord(
+            case .cleared(let freedBytes):
+                let record = ClearRecord(
                     pid: daemon.id,
                     type: daemon.type,
-                    killedAt: Date(),
+                    clearedAt: Date(),
                     freedMemoryBytes: freedBytes,
-                    wasAutoKill: auto
+                    wasAutoClear: auto
                 )
                 await statsStore.record(record)
                 statistics = await statsStore.computeStatistics()
@@ -63,28 +66,42 @@ final class DaemonWatcherViewModel {
         }
     }
 
-    func killAllIdle() {
+    func clearAllIdle() {
         let idle = idleDaemons
         Task {
-            await withTaskGroup(of: Void.self) { group in
+            var failures: [String] = []
+            await withTaskGroup(of: (pid_t, ClearResult).self) { group in
                 for daemon in idle {
-                    group.addTask { @MainActor [self] in
-                        let result = await DaemonKiller.kill(pid: daemon.id, memorySample: daemon.memoryBytes)
-                        if case .killed(let freedBytes) = result {
-                            let record = KillRecord(
-                                pid: daemon.id,
+                    group.addTask {
+                        let result = await DaemonClearer.clear(pid: daemon.id, memorySample: daemon.memoryBytes)
+                        return (daemon.id, result)
+                    }
+                }
+                for await (pid, result) in group {
+                    switch result {
+                    case .cleared(let freedBytes):
+                        if let daemon = idle.first(where: { $0.id == pid }) {
+                            let record = ClearRecord(
+                                pid: pid,
                                 type: daemon.type,
-                                killedAt: Date(),
+                                clearedAt: Date(),
                                 freedMemoryBytes: freedBytes,
-                                wasAutoKill: false
+                                wasAutoClear: false
                             )
                             await statsStore.record(record)
                         }
-                        daemons.removeAll { $0.id == daemon.id }
+                        daemons.removeAll { $0.id == pid }
+                    case .alreadyDead:
+                        daemons.removeAll { $0.id == pid }
+                    case .failed(let msg):
+                        failures.append("PID \(pid): \(msg)")
                     }
                 }
             }
             statistics = await statsStore.computeStatistics()
+            if !failures.isEmpty {
+                errorMessage = "Failed to clear \(failures.count) daemon(s):\n" + failures.joined(separator: "\n")
+            }
         }
     }
 
@@ -104,7 +121,7 @@ final class DaemonWatcherViewModel {
         guard let jps = jpsPath else {
             jpsPath = await JpsLocator.findJps()
             if jpsPath == nil {
-                errorMessage = "jps not found. Install a JDK to enable daemon detection."
+                errorMessage = "jps not found — install a JDK or set JAVA_HOME.\n\nSearched: JAVA_HOME, SDKMAN (~/.sdkman), /usr/libexec/java_home, PATH"
             }
             return
         }
@@ -144,22 +161,35 @@ final class DaemonWatcherViewModel {
                 }
             }
 
-            // Auto-kill check
-            if settings.autoKillEnabled {
+            // Auto-clear check
+            if settings.autoClearEnabled {
                 let threshold = TimeInterval(settings.idleThresholdMinutes * 60)
                 let now = Date()
-                let toKill = daemons.filter { daemon in
+                let toClear = daemons.filter { daemon in
                     guard let idleSince = daemon.idleSince else { return false }
                     return now.timeIntervalSince(idleSince) >= threshold
                 }
-                for daemon in toKill {
-                    killDaemon(daemon, auto: true)
+                for daemon in toClear {
+                    clearDaemon(daemon, auto: true)
                 }
             }
 
             errorMessage = nil
         } catch {
-            errorMessage = error.localizedDescription
+            errorMessage = formatError(error)
         }
+    }
+
+    private func formatError(_ error: Error) -> String {
+        if let shellError = error as? ShellError {
+            switch shellError {
+            case .executionFailed(let cmd, let code, let stderr):
+                return "Command failed: \(cmd) (exit code \(code))\n\(stderr)"
+            case .timeout(let cmd):
+                return "Command timed out: \(cmd)\n\nThe process did not respond within the timeout period. Check if your system is under heavy load."
+            }
+        }
+        let nsError = error as NSError
+        return "\(error.localizedDescription)\n\n[Error domain: \(nsError.domain), code: \(nsError.code)]"
     }
 }

@@ -2,7 +2,7 @@ import Foundation
 
 actor StatisticsStore {
     private let fileURL: URL
-    private var records: [KillRecord] = []
+    private var records: [ClearRecord] = []
     private static let pruneAge: TimeInterval = 90 * 24 * 3600
 
     init() {
@@ -14,28 +14,28 @@ actor StatisticsStore {
 
     func load() {
         guard let data = try? Data(contentsOf: fileURL) else { return }
-        records = (try? JSONDecoder.withISO8601.decode([KillRecord].self, from: data)) ?? []
+        records = (try? JSONDecoder.withISO8601.decode([ClearRecord].self, from: data)) ?? []
     }
 
-    func record(_ killRecord: KillRecord) {
-        records.append(killRecord)
+    func record(_ clearRecord: ClearRecord) {
+        records.append(clearRecord)
         prune()
         save()
     }
 
     func computeStatistics() -> Statistics {
-        let today = records.filter { Calendar.current.isDateInToday($0.killedAt) }
+        let today = records.filter { Calendar.current.isDateInToday($0.clearedAt) }
         return Statistics(
-            todayKills: today.count,
+            todayClears: today.count,
             todayFreedBytes: today.reduce(0) { $0 + $1.freedMemoryBytes },
-            allTimeKills: records.count,
+            allTimeClears: records.count,
             allTimeFreedBytes: records.reduce(0) { $0 + $1.freedMemoryBytes }
         )
     }
 
     private func prune() {
         let cutoff = Date().addingTimeInterval(-Self.pruneAge)
-        records.removeAll { $0.killedAt < cutoff }
+        records.removeAll { $0.clearedAt < cutoff }
     }
 
     private func save() {
