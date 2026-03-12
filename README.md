@@ -26,8 +26,8 @@ AI agents (Claude Code, Cursor, Windsurf, Aider) spawn new Gradle/Kotlin daemons
 
 ## Screenshot
 
-<!-- Add a screenshot to docs/screenshot.png and it will display here -->
-<!-- ![Java Daemon Watcher](docs/screenshot.png) -->
+<img width="794" height="676" alt="image" src="https://github.com/user-attachments/assets/caf1b96e-82ef-40a8-b747-8828b8a60163" />
+
 
 ## Features
 
