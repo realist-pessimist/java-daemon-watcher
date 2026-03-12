@@ -26,7 +26,9 @@ AI agents (Claude Code, Cursor, Windsurf, Aider) spawn new Gradle/Kotlin daemons
 
 ## Screenshot
 
-<img width="794" height="676" alt="image" src="https://github.com/user-attachments/assets/caf1b96e-82ef-40a8-b747-8828b8a60163" />
+<p align="center">
+  <img width="794" height="676" alt="image" src="https://github.com/user-attachments/assets/caf1b96e-82ef-40a8-b747-8828b8a60163" />
+</p>
 
 
 ## Features
