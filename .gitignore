@@ -30,6 +30,7 @@ DerivedData/
 # Python
 __pycache__/
 *.pyc
+generate_icon.py
 
 # Agents
 agents/
