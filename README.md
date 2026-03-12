@@ -5,8 +5,8 @@
 <h1 align="center">Java Daemon Watcher</h1>
 
 <p align="center">
-  <strong>AI coding agents are silently eating your RAM.</strong><br />
-  Java Daemon Watcher auto-kills idle Gradle &amp; Kotlin daemons before they drain gigabytes.
+  <strong>Save up to 30 GB of RAM daily — without thinking about it.</strong><br />
+  Auto-kills idle Gradle &amp; Kotlin daemons that pile up during development.
 </p>
 
 <p align="center">
@@ -18,11 +18,23 @@
 
 ---
 
-## The Problem
+## Why You Need This
 
-AI agents (Claude Code, Cursor, Windsurf, Aider) spawn new Gradle/Kotlin daemons on every build. Each daemon sticks around for **3 hours** and eats **500 MB – 2 GB of RAM**. After a few hours of agentic coding you can have 5–10 orphaned daemons hoarding gigabytes of memory, doing nothing. `gradle --stop` only covers one Gradle version and misses Kotlin daemons entirely.
+Every Gradle or Kotlin build spawns a daemon process. Each one lingers for **3 hours** and consumes **500 MB – 2 GB of RAM** — even when completely idle.
 
-**Java Daemon Watcher** runs in the background, detects idle daemons via `jps` + CPU sampling, and clears them automatically — reclaiming RAM without you thinking about it.
+AI coding agents (Claude Code, Cursor, Windsurf, Aider) make this dramatically worse. They trigger builds constantly, spawning new daemons across different Gradle versions. After a few hours of agentic coding, **5–15 orphaned daemons can silently hoard 10–30 GB of your memory.**
+
+You won't notice until your Mac slows to a crawl, fans spin up, or Xcode starts swapping.
+
+`gradle --stop` only covers one Gradle version and misses Kotlin daemons entirely. Hunting down PIDs manually is tedious and easy to forget.
+
+## The Fix: Set It and Forget It
+
+**Java Daemon Watcher** runs quietly in the background. It detects idle daemons via CPU sampling, waits until they're truly idle, and clears them automatically — giving you back gigabytes of RAM throughout the day without any manual effort.
+
+- **Up to 30 GB of RAM reclaimed daily** if you're actively coding with AI agents
+- **Zero maintenance** — enable Launch at Login and never think about it again
+- **Safe by design** — only targets Gradle & Kotlin daemons (never your IDE), requires 6 consecutive idle CPU samples before acting, and uses graceful SIGTERM before SIGKILL
 
 ## Screenshot
 
@@ -33,13 +45,12 @@ AI agents (Claude Code, Cursor, Windsurf, Aider) spawn new Gradle/Kotlin daemons
 
 ## Features
 
-- Auto-clears idle Gradle & Kotlin daemons (configurable threshold)
-- Real-time list with PID, memory, CPU state, and idle duration
+- Auto-clears idle Gradle & Kotlin daemons (configurable idle threshold)
+- Real-time daemon list with PID, memory, CPU state, and idle duration
 - Manual clear per daemon or batch "Clear all idle"
 - Tracks stats: daemons cleared and RAM freed (today / all time)
 - Finds `jps` automatically (JAVA_HOME, SDKMAN, PATH)
 - Launch at login — set it and forget it
-- **Safe:** allowlist-only (never touches your IDE), SIGTERM before SIGKILL, 6 CPU samples required for idle classification
 
 ## Install
 
