@@ -16,6 +16,10 @@
   <img src="https://img.shields.io/badge/license-MIT-lightgrey" alt="MIT License" />
 </p>
 
+<p align="center">
+  <img width="794" height="676" alt="image" src="https://github.com/user-attachments/assets/caf1b96e-82ef-40a8-b747-8828b8a60163" />
+</p>
+
 ---
 
 ## Why You Need This
@@ -35,12 +39,6 @@ You won't notice until your Mac slows to a crawl, fans spin up, or Xcode starts 
 - **Up to 30 GB of RAM reclaimed daily** if you're actively coding with AI agents
 - **Zero maintenance** — enable Launch at Login and never think about it again
 - **Safe by design** — only targets Gradle & Kotlin daemons (never your IDE), requires 6 consecutive idle CPU samples before acting, and uses graceful SIGTERM before SIGKILL
-
-## Screenshot
-
-<p align="center">
-  <img width="794" height="676" alt="image" src="https://github.com/user-attachments/assets/caf1b96e-82ef-40a8-b747-8828b8a60163" />
-</p>
 
 
 ## Features
