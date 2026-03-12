@@ -5,9 +5,8 @@
 <h1 align="center">Java Daemon Watcher</h1>
 
 <p align="center">
-  <strong>Automatic cleanup for Gradle &amp; Kotlin daemons on macOS</strong>
-  <br />
-  Built for Android engineers who use AI coding agents
+  <strong>AI coding agents are silently eating your RAM.</strong><br />
+  Java Daemon Watcher auto-kills idle Gradle &amp; Kotlin daemons before they drain gigabytes.
 </p>
 
 <p align="center">
@@ -19,9 +18,16 @@
 
 ---
 
+## The Problem
+
 AI agents (Claude Code, Cursor, Windsurf, Aider) spawn new Gradle/Kotlin daemons on every build. Each daemon sticks around for **3 hours** and eats **500 MB – 2 GB of RAM**. After a few hours of agentic coding you can have 5–10 orphaned daemons hoarding gigabytes of memory, doing nothing. `gradle --stop` only covers one Gradle version and misses Kotlin daemons entirely.
 
 **Java Daemon Watcher** runs in the background, detects idle daemons via `jps` + CPU sampling, and clears them automatically — reclaiming RAM without you thinking about it.
+
+## Screenshot
+
+<!-- Add a screenshot to docs/screenshot.png and it will display here -->
+<!-- ![Java Daemon Watcher](docs/screenshot.png) -->
 
 ## Features
 
@@ -58,4 +64,4 @@ Requires macOS 14+, Xcode 15+, and a JDK.
 
 ## License
 
-MIT
+[MIT](LICENSE)

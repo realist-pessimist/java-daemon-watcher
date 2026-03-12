@@ -140,18 +140,18 @@ final class DaemonWatcherViewModel {
             daemons.removeAll { !detectedPids.contains($0.id) }
 
             for d in detected {
-                let rss = stats[d.pid]?.rss ?? 0
+                let memory = stats[d.pid]?.memory ?? 0
                 let cpu = stats[d.pid]?.cpu ?? 0
 
                 if let idx = daemons.firstIndex(where: { $0.id == d.pid }) {
-                    daemons[idx].memoryBytes = rss
+                    daemons[idx].memoryBytes = memory
                     ProcessMonitor.updateIdleState(daemon: &daemons[idx], newCpu: cpu)
                 } else {
                     let newDaemon = JavaDaemon(
                         id: d.pid,
                         type: d.type,
                         className: d.className,
-                        memoryBytes: rss,
+                        memoryBytes: memory,
                         cpuPercent: cpu,
                         cpuSamples: [cpu],
                         idleSince: nil,
@@ -174,6 +174,7 @@ final class DaemonWatcherViewModel {
                 }
             }
 
+            statistics = await statsStore.computeStatistics()
             errorMessage = nil
         } catch {
             errorMessage = formatError(error)

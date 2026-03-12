@@ -50,28 +50,44 @@ enum DaemonDetector {
         return nil
     }
 
-    static func fetchProcessStats(pids: [pid_t]) async throws -> [pid_t: (rss: UInt64, cpu: Double)] {
+    static func fetchProcessStats(pids: [pid_t]) async throws -> [pid_t: (memory: UInt64, cpu: Double)] {
         guard !pids.isEmpty else { return [:] }
 
+        // Get CPU% from ps
         let pidArgs = pids.map(String.init).joined(separator: ",")
         let result = try await ShellExecutor.run(
             "/bin/ps",
-            arguments: ["-o", "pid=,rss=,%cpu=", "-p", pidArgs],
+            arguments: ["-o", "pid=,%cpu=", "-p", pidArgs],
             timeoutSeconds: 5
         )
 
-        var stats: [pid_t: (rss: UInt64, cpu: Double)] = [:]
-
+        var cpuMap: [pid_t: Double] = [:]
         for line in result.stdout.components(separatedBy: .newlines) {
             let parts = line.trimmingCharacters(in: .whitespaces)
                 .split(whereSeparator: { $0.isWhitespace })
-            guard parts.count >= 3,
+            guard parts.count >= 2,
                   let pid = pid_t(parts[0]),
-                  let rssKB = UInt64(parts[1]),
-                  let cpu = Double(parts[2]) else { continue }
+                  let cpu = Double(parts[1]) else { continue }
+            cpuMap[pid] = cpu
+        }
 
-            stats[pid] = (rss: rssKB * 1024, cpu: cpu)
+        // Get memory (phys_footprint) via proc_pid_rusage — matches Activity Monitor
+        var stats: [pid_t: (memory: UInt64, cpu: Double)] = [:]
+        for pid in pids {
+            let memory = physicalFootprint(pid: pid) ?? 0
+            stats[pid] = (memory: memory, cpu: cpuMap[pid] ?? 0)
         }
         return stats
+    }
+
+    private static func physicalFootprint(pid: pid_t) -> UInt64? {
+        var info = rusage_info_v4()
+        let result = withUnsafeMutablePointer(to: &info) { ptr in
+            ptr.withMemoryRebound(to: rusage_info_t?.self, capacity: 1) { buf in
+                proc_pid_rusage(pid, Int32(RUSAGE_INFO_V4), buf)
+            }
+        }
+        guard result == 0 else { return nil }
+        return info.ri_phys_footprint
     }
 }

@@ -33,17 +33,15 @@ struct DaemonRowView: View {
 
             Spacer()
 
-            if daemon.isIdle {
-                Button {
-                    onClear()
-                } label: {
-                    Image(systemName: "xmark.circle.fill")
-                        .font(.system(size: 16))
-                        .symbolRenderingMode(.hierarchical)
-                        .foregroundStyle(.secondary)
-                }
-                .buttonStyle(.borderless)
+            Button {
+                onClear()
+            } label: {
+                Image(systemName: "xmark.circle.fill")
+                    .font(.system(size: 16))
+                    .symbolRenderingMode(.hierarchical)
+                    .foregroundStyle(.primary.opacity(0.8))
             }
+            .buttonStyle(.borderless)
         }
         .padding(.horizontal, 14)
         .padding(.vertical, 8)
