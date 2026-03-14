@@ -14,6 +14,21 @@ enum Formatters {
         }
     }
 
+    static func compactNumber(_ value: Int) -> String {
+        if value >= 1_000_000 {
+            let m = Double(value) / 1_000_000
+            return m.truncatingRemainder(dividingBy: 1) == 0
+                ? String(format: "%.0fM", m)
+                : String(format: "%.1fM", m)
+        } else if value >= 1_000 {
+            let k = Double(value) / 1_000
+            return k.truncatingRemainder(dividingBy: 1) == 0
+                ? String(format: "%.0fK", k)
+                : String(format: "%.1fK", k)
+        }
+        return "\(value)"
+    }
+
     static func durationString(from date: Date) -> String {
         let seconds = Int(-date.timeIntervalSinceNow)
         if seconds < 60 {

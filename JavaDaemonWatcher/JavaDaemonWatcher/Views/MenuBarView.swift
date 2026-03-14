@@ -178,7 +178,7 @@ struct MenuBarView: View {
                 .font(.system(size: 9, weight: .medium))
                 .foregroundStyle(.tertiary)
             HStack(spacing: 4) {
-                Text("\(clears) cleared")
+                Text("\(Formatters.compactNumber(clears)) cleared")
                     .font(.system(.caption2, design: .rounded, weight: .medium))
                 Text(Formatters.memoryString(freed))
                     .font(.caption2)
