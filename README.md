@@ -5,7 +5,7 @@
 <h1 align="center">Java Daemon Watcher</h1>
 
 <p align="center">
-  <strong>Save up to 30 GB of RAM daily — without thinking about it.</strong><br />
+  <strong>Save up to 100 GB of RAM a week — without thinking about it.</strong><br />
   Auto-kills idle Gradle &amp; Kotlin daemons that pile up during development.
 </p>
 
@@ -17,7 +17,7 @@
 </p>
 
 <p align="center">
-  <img width="794" height="676" alt="image" src="https://github.com/user-attachments/assets/caf1b96e-82ef-40a8-b747-8828b8a60163" />
+  <img width="811" alt="Java Daemon Watcher screenshot" src="assets/screenshot.png" />
 </p>
 
 ---
@@ -51,6 +51,21 @@ You won't notice until your Mac slows to a crawl, fans spin up, or Xcode starts 
 - Launch at login — set it and forget it
 
 ## Install
+
+### Homebrew (recommended)
+
+```bash
+brew tap grishaster80/tap
+brew install --cask java-daemon-watcher
+```
+
+To update later:
+
+```bash
+brew update && brew upgrade --cask java-daemon-watcher
+```
+
+### Build from source
 
 ```bash
 git clone https://github.com/grishaster80/java-daemon-watcher.git
