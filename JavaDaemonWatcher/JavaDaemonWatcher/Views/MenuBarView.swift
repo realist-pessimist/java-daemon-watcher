@@ -3,6 +3,7 @@ import SwiftUI
 struct MenuBarView: View {
     @Bindable var viewModel: DaemonWatcherViewModel
     @State private var showSettings = false
+    @State private var errorDismissTask: Task<Void, Never>?
 
     var body: some View {
         VStack(spacing: 0) {
@@ -17,6 +18,19 @@ struct MenuBarView: View {
             }
         }
         .frame(minWidth: 320)
+        .onChange(of: viewModel.errorMessage) { _, newValue in
+            errorDismissTask?.cancel()
+            if newValue != nil {
+                errorDismissTask = Task {
+                    try? await Task.sleep(for: .seconds(10))
+                    if !Task.isCancelled {
+                        withAnimation(.easeOut(duration: 0.2)) {
+                            viewModel.errorMessage = nil
+                        }
+                    }
+                }
+            }
+        }
     }
 
     // MARK: - Main Content
@@ -104,6 +118,17 @@ struct MenuBarView: View {
                 .buttonStyle(.borderless)
                 .foregroundStyle(.secondary)
                 .help("Copy error to clipboard")
+                Button {
+                    withAnimation(.easeOut(duration: 0.2)) {
+                        viewModel.errorMessage = nil
+                    }
+                } label: {
+                    Image(systemName: "xmark")
+                        .font(.system(size: 9, weight: .semibold))
+                }
+                .buttonStyle(.borderless)
+                .foregroundStyle(.secondary)
+                .help("Dismiss")
             }
             Text(message)
                 .font(.system(.caption2, design: .monospaced))
