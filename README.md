@@ -20,36 +20,6 @@
   <img width="811" alt="Java Daemon Watcher screenshot" src="assets/screenshot.png" />
 </p>
 
----
-
-## Why You Need This
-
-Every Gradle or Kotlin build spawns a daemon process. Each one lingers for **3 hours** and consumes **500 MB – 2 GB of RAM** — even when completely idle.
-
-AI coding agents (Claude Code, Cursor, Windsurf, Aider) make this dramatically worse. They trigger builds constantly, spawning new daemons across different Gradle versions. After a few hours of agentic coding, **5–15 orphaned daemons can silently hoard 10–30 GB of your memory.**
-
-You won't notice until your Mac slows to a crawl, fans spin up, or Xcode starts swapping.
-
-`gradle --stop` only covers one Gradle version and misses Kotlin daemons entirely. Hunting down PIDs manually is tedious and easy to forget.
-
-## The Fix: Set It and Forget It
-
-**Java Daemon Watcher** runs quietly in the background. It detects idle daemons via CPU sampling, waits until they're truly idle, and clears them automatically — giving you back gigabytes of RAM throughout the day without any manual effort.
-
-- **Up to 30 GB of RAM reclaimed daily** if you're actively coding with AI agents
-- **Zero maintenance** — enable Launch at Login and never think about it again
-- **Safe by design** — only targets Gradle & Kotlin daemons (never your IDE), requires 6 consecutive idle CPU samples before acting, and uses graceful SIGTERM before SIGKILL
-
-
-## Features
-
-- Auto-clears idle Gradle & Kotlin daemons (configurable idle threshold)
-- Real-time daemon list with PID, memory, CPU state, and idle duration
-- Manual clear per daemon or batch "Clear all idle"
-- Tracks stats: daemons cleared and RAM freed (today / all time)
-- Finds `jps` automatically (JAVA_HOME, SDKMAN, PATH)
-- Launch at login — set it and forget it
-
 ## Install
 
 ### Homebrew (recommended)
@@ -59,12 +29,6 @@ brew tap grishaster80/tap
 brew install --cask java-daemon-watcher
 ```
 
-To update later:
-
-```bash
-brew update && brew upgrade --cask java-daemon-watcher
-```
-
 ### Build from source
 
 ```bash
@@ -72,12 +36,21 @@ git clone https://github.com/grishaster80/java-daemon-watcher.git
 cd java-daemon-watcher/JavaDaemonWatcher
 xcodebuild -scheme JavaDaemonWatcher -configuration Release build
 cp -R ~/Library/Developer/Xcode/DerivedData/JavaDaemonWatcher-*/Build/Products/Release/JavaDaemonWatcher.app /Applications/
-open /Applications/JavaDaemonWatcher.app
 ```
 
-Or open `JavaDaemonWatcher.xcodeproj` in Xcode and press **Cmd+R**.
-
 Requires macOS 14+, Xcode 15+, and a JDK.
+
+---
+
+## Why You Need This
+
+Every Gradle/Kotlin build spawns daemon processes that linger for **3 hours**, each consuming **500 MB – 2 GB of RAM**. AI coding agents (Claude Code, Cursor, Windsurf) make this worse — spawning dozens of daemons across Gradle versions. `gradle --stop` only covers one version and misses Kotlin daemons entirely.
+
+**Java Daemon Watcher** runs in the background, detects idle daemons via CPU sampling, and clears them automatically.
+
+- **Safe** — only targets Gradle & Kotlin daemons, never your IDE
+- **Zero maintenance** — enable Launch at Login and forget about it
+- **Tracks stats** — daemons cleared and RAM freed (today / all time)
 
 ## Settings
 
