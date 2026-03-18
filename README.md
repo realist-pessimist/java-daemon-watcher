@@ -58,7 +58,7 @@ Every Gradle/Kotlin build spawns daemon processes that linger for **3 hours**, e
 |---|---|---|
 | Auto-clear idle daemons | On | On / Off |
 | Clear after idle for | 10 min | 5m, 10m, 15m, 30m, 45m, 1h, 2h |
-| Scan interval | 10 sec | 5s, 10s, 30s, 60s |
+| Scan interval | 60 sec | 5s, 10s, 30s, 60s |
 | Launch at login | Off | On / Off |
 
 ## License

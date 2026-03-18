@@ -28,7 +28,7 @@ final class SettingsStore {
         defaults.register(defaults: [
             "autoClearEnabled": true,
             "idleThresholdMinutes": 10,
-            "scanIntervalSeconds": 10,
+            "scanIntervalSeconds": 60,
             "launchAtLogin": false,
         ])
         self.autoClearEnabled = defaults.bool(forKey: "autoClearEnabled")
