@@ -29,6 +29,11 @@ brew tap grishaster80/tap
 brew install --cask java-daemon-watcher
 ```
 
+> **macOS Gatekeeper:** Since the app isn't signed with an Apple Developer ID, macOS may block it on first launch. Run this to allow it:
+> ```bash
+> xattr -d com.apple.quarantine /Applications/JavaDaemonWatcher.app
+> ```
+
 ### Build from source
 
 ```bash
