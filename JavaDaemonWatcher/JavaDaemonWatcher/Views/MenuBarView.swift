@@ -2,6 +2,7 @@ import SwiftUI
 
 struct MenuBarView: View {
     @Bindable var viewModel: DaemonWatcherViewModel
+    var onOpenWindow: (() -> Void)? = nil
     @State private var showSettings = false
     @State private var errorDismissTask: Task<Void, Never>?
 
@@ -17,7 +18,7 @@ struct MenuBarView: View {
                 mainContent
             }
         }
-        .frame(minWidth: 320)
+        .frame(minWidth: 320, maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
         .onChange(of: viewModel.errorMessage) { _, newValue in
             errorDismissTask?.cancel()
             if newValue != nil {
@@ -56,6 +57,7 @@ struct MenuBarView: View {
             Divider()
             footer
         }
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
     }
 
     // MARK: - Header
@@ -153,7 +155,7 @@ struct MenuBarView: View {
                 .foregroundStyle(.secondary)
         }
         .frame(maxWidth: .infinity)
-        .padding(.vertical, 28)
+        .padding(.vertical, 18)
     }
 
     // MARK: - Daemon List
@@ -194,7 +196,7 @@ struct MenuBarView: View {
                 freed: viewModel.statistics.allTimeFreedBytes
             )
         }
-        .padding(.vertical, 8)
+        .padding(.vertical, 6)
     }
 
     private func statColumn(label: String, clears: Int, freed: UInt64) -> some View {
@@ -228,6 +230,15 @@ struct MenuBarView: View {
                 .foregroundStyle(.red)
             }
 
+            if let onOpenWindow {
+                Button("Open window") {
+                    onOpenWindow()
+                }
+                .buttonStyle(.borderless)
+                .font(.caption)
+                .foregroundStyle(.secondary)
+            }
+
             Spacer()
 
             Button("Quit") {
@@ -238,6 +249,6 @@ struct MenuBarView: View {
             .foregroundStyle(.secondary)
         }
         .padding(.horizontal, 14)
-        .padding(.vertical, 8)
+        .padding(.vertical, 6)
     }
 }

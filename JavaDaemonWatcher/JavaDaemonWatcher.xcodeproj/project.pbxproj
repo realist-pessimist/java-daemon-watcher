@@ -24,6 +24,7 @@
 		A10000015 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000015; };
 		A10000016 /* ShellExecutor.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000016; };
 		A10000017 /* Formatters.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000017; };
+		A10000019 /* main.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000019; };
 		A10000018 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = B10000018; };
 /* End PBXBuildFile section */
 
@@ -46,6 +47,7 @@
 		B10000015 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
 		B10000016 /* ShellExecutor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShellExecutor.swift; sourceTree = "<group>"; };
 		B10000017 /* Formatters.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Formatters.swift; sourceTree = "<group>"; };
+		B10000019 /* main.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = main.swift; sourceTree = "<group>"; };
 		D10000001 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		D10000002 /* JavaDaemonWatcher.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = JavaDaemonWatcher.entitlements; sourceTree = "<group>"; };
 		B10000018 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
@@ -90,6 +92,7 @@
 		F10000003 /* App */ = {
 			isa = PBXGroup;
 			children = (
+				B10000019 /* main.swift */,
 				B10000001 /* JavaDaemonWatcherApp.swift */,
 			);
 			path = App;
@@ -247,6 +250,7 @@
 				A10000015 /* SettingsView.swift in Sources */,
 				A10000016 /* ShellExecutor.swift in Sources */,
 				A10000017 /* Formatters.swift in Sources */,
+				A10000019 /* main.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
